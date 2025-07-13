@@ -22,11 +22,12 @@ from kivymd.app import MDApp
 from kivymd.uix.pickers.datepicker import MDDatePicker
 from kivymd.uix.button import MDRaisedButton
 from kivymd.uix.menu import MDDropdownMenu
-
 from kivy.config import Config
 Config.set('graphics', 'resizable', '1')
 Config.set('graphics', 'width', '1920')
 Config.set('graphics', 'height', '1080')
+from kivy.properties import ListProperty
+from kivy.uix.screenmanager import Screen
 
 from kivy.core.window import Window
 Window.maximize()                   # for fullscreen
@@ -61,6 +62,8 @@ Builder.load_file('ui/guest.kv')
 Builder.load_file('ui/admin.kv')
 Builder.load_file('ui/settings.kv')
 Builder.load_file('ui/religion.kv')
+Builder.load_file('ui/explore.kv')
+Builder.load_file('ui/site_details.kv')
 
 class LoginScreen(Screen):
     def on_pre_enter(self):
@@ -165,65 +168,83 @@ class PrivacyScreen(Screen):
 
 
 class SignUpScreen(Screen):
+    # Predefined security questions shown in the Spinner
+    security_questions = ListProperty([
+        "What was the name of your first pet?",
+        "What is your mother's maiden name?",
+        "What street did you grow up on?",
+        "What was your elementary school?",
+        "What is your favorite book?"
+    ])
+
     def on_pre_enter(self):
         app = App.get_running_app()
-        if 'signup_title' in self.ids:
-            self.ids.signup_title.text = app.get_translations('Sign Up')
-        if 'username_input' in self.ids:
-            self.ids.username_input.hint_text = app.get_translations('Enter username')
-        if 'email_input' in self.ids:
-            self.ids.email_input.hint_text = app.get_translations('Enter email')
-        if 'password_input' in self.ids:
-            self.ids.password_input.hint_text = app.get_translations('Enter password')
-        if 'confirm_password_input' in self.ids:
-            self.ids.confirm_password_input.hint_text = app.get_translations('Re-enter password')
-        if 'signup_button' in self.ids:
-            self.ids.signup_button.text = app.get_translations('Sign Up')
+        # Update any translated texts here...
+        # Reset spinner prompt each time we enter
+        self.ids.security_question_spinner.text = "Select a question"
 
     def go_back(self):
         self.manager.current = 'login'
 
     def on_signup_button(self):
-        app = App.get_running_app()
+        app      = App.get_running_app()
         username = self.ids.username_input.text.strip()
-        email = self.ids.email_input.text.strip()
+        email    = self.ids.email_input.text.strip()
         password = self.ids.password_input.text
-        confirm = self.ids.confirm_password_input.text
+        confirm  = self.ids.confirm_password_input.text
+        question = self.ids.security_question_spinner.text
+        answer   = self.ids.security_answer_input.text.strip()
 
-        if not (username and email and password and confirm):
+        # 1) Spinner must not be on the placeholder
+        if question == "Select a question":
             Popup(
-                title=app.get_translations('Error'),
-                content=Label(text=app.get_translations('All fields required')),
+                title="Error",
+                content=Label(text="Please select a security question."),
                 size_hint=(0.6, 0.4)
             ).open()
             return
+
+        # 2) All fields required
+        if not (username and email and password and confirm and answer):
+            Popup(
+                title="Error",
+                content=Label(text="All fields are required."),
+                size_hint=(0.6, 0.4)
+            ).open()
+            return
+
+        # 3) Passwords must match
         if password != confirm:
             Popup(
-                title=app.get_translations('Error'),
+                title="Error",
                 content=Label(text=app.get_translations('Passwords do not match')),
                 size_hint=(0.6, 0.4)
             ).open()
             return
+
+        # 4) Enforce minimum length
         if len(password) < 6:
             Popup(
-                title=app.get_translations('Error'),
+                title="Error",
                 content=Label(text=app.get_translations('Password must be at least 6 characters.')),
                 size_hint=(0.6, 0.4)
             ).open()
             return
 
+        # 5) Hash the password and register
         pw_hash = hashlib.sha256(password.encode()).hexdigest()
-        res = register_user(username, email, pw_hash)
+        res = register_user(username, email, pw_hash, question, answer)
+
         if res.get('success'):
             app.current_user_id = res['user_id']
+            # Navigate to the details screen (or 'home' if you skip that step)
             self.manager.current = 'details'
         else:
             Popup(
-                title=app.get_translations('Error'),
-                content=Label(text=res.get('error', '')),
+                title="Error",
+                content=Label(text=res.get('error', 'Signup failed')),
                 size_hint=(0.6, 0.4)
             ).open()
-
 
 class ForgotPasswordScreen(Screen):
     def go_back(self):
@@ -560,6 +581,9 @@ class HomeScreen(Screen):
 
         close_btn.bind(on_release=popup.dismiss)
         popup.open()
+
+        def go_to_explore(self):
+            self.manager.current = 'explore'
 
 
 class ReligionScreen(Screen):
@@ -988,6 +1012,123 @@ class SettingsScreen(Screen):
             size_hint=(0.6, 0.4)
         ).open()
 
+    class ExploreScreen(Screen):
+        def on_enter(self):
+            app = App.get_running_app()
+            self.ids.sites_grid.clear_widgets()
+
+            if app.is_guest:
+                sites = fetch_all_sites()
+            else:
+                user = get_user_by_id(app.current_user_id)
+                if user.get('explore_mode'):
+                    sites = fetch_all_sites()
+                else:
+                    sites = fetch_sites_by_religion(user.get('religion'))
+
+            for site in sites:
+                btn = Button(
+                    text=site['name'],
+                    size_hint_y=None,
+                    height=60,
+                    on_release=lambda btn, s=site: self.open_site_details(s['site_id'])
+                )
+                self.ids.sites_grid.add_widget(btn)
+
+        def open_site_details(self, site_id):
+            app = App.get_running_app()
+            app.current_site_id = site_id
+            self.manager.current = 'site_details'
+
+class ExploreScreen(Screen):
+    def on_enter(self):
+        app = App.get_running_app()
+        self.ids.sites_grid.clear_widgets()
+
+        if app.is_guest:
+            sites = fetch_all_sites()
+        else:
+            user = get_user_by_id(app.current_user_id)
+            if user.get('explore_mode'):
+                sites = fetch_all_sites()
+            else:
+                sites = fetch_sites_by_religion(user.get('religion'))
+
+        for site in sites:
+            btn = Button(
+                text=site['name'],
+                size_hint_y=None,
+                height=60,
+                on_release=lambda btn, s=site: self.open_site_details(s['site_id'])
+            )
+            self.ids.sites_grid.add_widget(btn)
+
+    def open_site_details(self, site_id):
+        app = App.get_running_app()
+        app.current_site_id = site_id
+        self.manager.current = 'site_details'
+
+class SiteDetailsScreen(Screen):
+    def on_enter(self):
+        app = App.get_running_app()
+        site_id = app.current_site_id
+        site = fetch_site_by_id(site_id)
+        self.ids.details_box.clear_widgets()
+
+        if site:
+            for key, value in site.items():
+                label = Label(text=f"[b]{key.capitalize()}:[/b] {value}", markup=True, size_hint_y=None, height=30)
+                self.ids.details_box.add_widget(label)
+
+    def open_in_maps(self):
+        app = App.get_running_app()
+        site = fetch_site_by_id(app.current_site_id)
+        if site and site['latitude'] and site['longitude']:
+            import webbrowser
+            url = f"https://www.google.com/maps/search/?api=1&query={site['latitude']},{site['longitude']}"
+            webbrowser.open(url)
+
+    def open_review_popup(self):
+        from kivy.uix.popup import Popup
+        from kivy.uix.textinput import TextInput
+        from kivy.uix.button import Button
+        from kivy.uix.boxlayout import BoxLayout
+
+        layout = BoxLayout(orientation='vertical', spacing=10, padding=10)
+        review_input = TextInput(hint_text="Write your review...", multiline=True)
+        submit_btn = Button(text="Submit")
+
+        def submit_review(instance):
+            app = App.get_running_app()
+            if not app.is_guest:
+                from app.data_manager import _execute_update
+                _execute_update(
+                    "INSERT INTO reviews (site_id, user_id, review_text, rating, submitted_at) VALUES (%s, %s, %s, %s, NOW())",
+                    (app.current_site_id, app.current_user_id, review_input.text, 5)
+                )
+            popup.dismiss()
+            self.on_enter()
+
+        submit_btn.bind(on_release=submit_review)
+        layout.add_widget(review_input)
+        layout.add_widget(submit_btn)
+        popup = Popup(title="Write Review", content=layout, size_hint=(0.8, 0.5))
+        popup.open()
+
+    def show_photos(self):
+        from app.data_manager import fetch_images_by_site
+        images = fetch_images_by_site(App.get_running_app().current_site_id)
+        if images:
+            from kivy.uix.image import Image
+            from kivy.uix.popup import Popup
+            from kivy.uix.boxlayout import BoxLayout
+
+            layout = BoxLayout(orientation='horizontal', spacing=10)
+            for img in images[:2]:  # first two images
+                layout.add_widget(Image(source=img['image_path']))
+            popup = Popup(title="Temple Photos", content=layout, size_hint=(0.9, 0.6))
+            popup.open()
+
 
 class DivineMapsApp(MDApp):
     def __init__(self, **kwargs):
@@ -1041,6 +1182,8 @@ class DivineMapsApp(MDApp):
         sm.add_widget(HomeScreen(name='home'))
         sm.add_widget(SettingsScreen(name='settings'))
         sm.add_widget(ReligionScreen(name='religion'))
+        sm.add_widget(ExploreScreen(name='explore'))
+        sm.add_widget(SiteDetailsScreen(name='site_details'))
         return sm
 
 if __name__ == '__main__':

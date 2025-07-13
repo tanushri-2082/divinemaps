@@ -3,18 +3,15 @@
 <SignUpScreen>:
     name: 'signup'
 
-
     canvas.before:
-        # 1) White background
         Color:
             rgba: 1, 1, 1, 1
         Rectangle:
             pos: self.pos
             size: self.size
 
-
     FloatLayout:
-        # 1) Background Image (faded temple silhouette)
+        # Background image
         Image:
             source: 'data/bg.jpg'
             allow_stretch: True
@@ -23,99 +20,90 @@
             size: root.size
             pos: root.pos
 
-    ## ─── “← Back” BUTTON AT TOP-LEFT ─────────────────────────────────────
-    Button:
-        text: "Back"
-        size_hint: None, None
-        size: dp(80), dp(30)
-        pos_hint: {'x':0.02, 'top':0.98}
-        background_normal: ''
-        background_color: [0.9, 0.5, 0.2, 1]
-        color: [1, 1, 1, 1]
-        font_size: '14sp'
-        radius: [dp(10),]
-        on_release: root.go_back()
-
-    ## ─── FORM CONTENT BOX LAYOUT ─────────────────────────────────────────
-    BoxLayout:
-        orientation: 'vertical'
-        size_hint: 0.4, None
-        height: dp(350)
-        # Shift down a bit so it doesn’t overlap the Back button:
-        pos_hint: {'center_x': .5, 'center_y': .5}
-        spacing: dp(12)
-        padding: [dp(20), dp(20)]
-
-        # ─── Title “SIGN UP” ───────────────────────────────────────
-        Label:
-            text: "Sign Up"
-            font_size: '60sp'
-            bold: True
-            color:[0.2, 0.2, 0.2, 1]
-            size_hint_y: None
-            height: self.texture_size[1]
-            halign: 'center'
-            valign: 'middle'
-
-        # ─── Username ────────────────────────────────────────────
-        TextInput:
-            id: username_input
-            hint_text: "Username"
-            size_hint_y: None
-            height: dp(40)
-            multiline: False
-            padding: [dp(10), dp(10)]
-            background_normal: ''
-            background_color: [1, 1, 1, 1]
-            foreground_color: [0, 0, 0, 1]
-
-        # ─── Email ───────────────────────────────────────────────
-        TextInput:
-            id: email_input
-            hint_text: "Email"
-            size_hint_y: None
-            height: dp(40)
-            multiline: False
-            input_type: 'text'
-            padding: [dp(10), dp(10)]
-            background_normal: ''
-            background_color: [1, 1, 1, 1]
-            foreground_color: [0, 0, 0, 1]
-
-        # ─── Password ───────────────────────────────────────────
-        TextInput:
-            id: password_input
-            hint_text: "Password"
-            password: True
-            size_hint_y: None
-            height: dp(40)
-            multiline: False
-            padding: [dp(10), dp(10)]
-            background_normal: ''
-            background_color: [1, 1, 1, 1]
-            foreground_color: [0, 0, 0, 1]
-
-        # ─── Confirm Password ───────────────────────────────────
-        TextInput:
-            id: confirm_password_input
-            hint_text: "Confirm Password"
-            password: True
-            size_hint_y: None
-            height: dp(40)
-            multiline: False
-            padding: [dp(10), dp(10)]
-            background_normal: ''
-            background_color: [1, 1, 1, 1]
-            foreground_color: [0, 0, 0, 1]
-
-        # ─── SIGN UP Button ───────────────────────────
+        # Back button
         Button:
-            text: "SIGN UP"
-            size_hint_y: None
-            height: dp(50)
-            on_release: root.on_signup_button()
+            text: "Back"
+            size_hint: None, None
+            size: dp(80), dp(30)
+            pos_hint: {'x': 0.02, 'top': 0.98}
             background_normal: ''
             background_color: [0.9, 0.5, 0.2, 1]
-            color: [1, 1, 1, 1]
-            font_size: '18sp'
-            radius: [dp(10),]
+            on_release: root.go_back()
+
+        # Form container
+        BoxLayout:
+            orientation: 'vertical'
+            size_hint: 0.4, None
+            height: dp(550)
+            pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+            spacing: dp(12)
+            padding: dp(20), dp(20)
+
+            Label:
+                text: "Sign Up"
+                font_size: '60sp'
+                bold: True
+                halign: 'center'
+                size_hint_y: None
+                height: self.texture_size[1]
+
+            TextInput:
+                id: username_input
+                hint_text: "Username"
+                size_hint_y: None
+                height: dp(40)
+
+            TextInput:
+                id: email_input
+                hint_text: "Email"
+                size_hint_y: None
+                height: dp(40)
+
+            TextInput:
+                id: password_input
+                hint_text: "Password"
+                password: True
+                size_hint_y: None
+                height: dp(40)
+
+            TextInput:
+                id: confirm_password_input
+                hint_text: "Confirm Password"
+                password: True
+                size_hint_y: None
+                height: dp(40)
+
+            # Security Question Spinner
+            BoxLayout:
+                orientation: 'horizontal'
+                size_hint_y: None
+                height: dp(50)
+                spacing: dp(10)
+
+                Label:
+                    text: "Security Question:"
+                    size_hint_x: 0.4
+                    halign: 'right'
+                    valign: 'middle'
+
+                Spinner:
+                    id: security_question_spinner
+                    text: "Select a question"
+                    size_hint_x: 0.6
+                    values: root.security_questions
+
+            # Security Answer
+            TextInput:
+                id: security_answer_input
+                hint_text: "Answer to Security Question"
+                size_hint_y: None
+                height: dp(40)
+
+            Button:
+                text: "SIGN UP"
+                size_hint_y: None
+                height: dp(50)
+                on_release: root.on_signup_button()
+                background_normal: ''
+                background_color: [0.9, 0.5, 0.2, 1]
+                font_size: '18sp'

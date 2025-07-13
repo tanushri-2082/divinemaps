@@ -1,0 +1,18 @@
+<ExploreScreen>:
+    name: 'explore'
+    BoxLayout:
+        orientation: 'vertical'
+        padding: dp(20)
+        spacing: dp(20)
+
+        MDTopAppBar:
+            title: "Explore Sacred Sites"
+            left_action_items: [['arrow-left', lambda x: setattr(root.manager, 'current', 'home')]]
+
+        ScrollView:
+            GridLayout:
+                id: sites_grid
+                cols: 1
+                spacing: dp(10)
+                size_hint_y: None
+                height: self.minimum_height

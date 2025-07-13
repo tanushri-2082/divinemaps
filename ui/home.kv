@@ -56,7 +56,7 @@
                 width: dp(500)
 
                 MDRaisedButton:
-                    on_release: root.manager.current = 'map'
+                    on_release: root.manager.current = 'explore'
                     size_hint: None, None
                     size: dp(250), dp(80)
                     MDBoxLayout:
@@ -132,3 +132,6 @@
                 on_release:
                     app.current_user_id = None
                     root.manager.current = 'login'
+
+            MDRaisedButton:
+                on_release: root.go_to_explore()  # ← update this line

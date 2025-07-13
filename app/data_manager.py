@@ -134,20 +134,6 @@ class DataManager:
         return {"success": True}
 
     @staticmethod
-    def register_user(username, email, password_hash):
-        query = """
-        INSERT INTO users (username, email, password_hash, role)
-        VALUES (%s, %s, %s, 'user')
-        """
-        try:
-            result = DataManager._execute_update(query, (username, email, password_hash))
-            if result['success']:
-                return {"success": True, "user_id": result.get('lastrowid')}
-            return result
-        except IntegrityError:
-            return {"success": False, "error": "Username or Email already in use"}
-
-    @staticmethod
     def update_password(email, new_password_hash):
         query = "UPDATE users SET password_hash = %s WHERE email = %s"
         result = DataManager._execute_update(query, (new_password_hash, email))
@@ -214,6 +200,20 @@ class DataManager:
         """
         return DataManager._execute_update(query, (user_id, feedback_text))
 
+    def register_user(username, email, password_hash, question, answer):
+        query = """ 
+        INSERT INTO users (username, email, password_hash, role, security_question, security_answer) 
+        VALUES (%s, %s, %s, 'user', %s, %s) 
+        """
+        result = DataManager._execute_update(
+            query,
+            (username, email, password_hash, question, answer)
+        )
+        if result.get("success"):
+            # Map lastrowid to user_id for your calling code
+            return {"success": True, "user_id": result.get("lastrowid")}
+            # On failure, propagate an error message
+        return {"success": False, "error": result.get("error", "Registration failed")}
 
 # Module-level exports
 fetch_all_sites = DataManager.fetch_all_sites
