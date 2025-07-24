@@ -1,6 +1,10 @@
+# ui/guest.kv
+
+#:import MDRaisedButton kivymd.uix.button.MDRaisedButton
+#:import dp kivy.metrics.dp
+
 <GuestScreen>:
     name: 'guest'
-
     canvas.before:
         Color:
             rgba: 1, 1, 1, 1
@@ -9,7 +13,6 @@
             size: self.size
 
     FloatLayout:
-        # Background Image
         Image:
             source: 'data/bg.jpg'
             allow_stretch: True
@@ -18,37 +21,31 @@
             size: root.size
             pos: root.pos
 
-        # Back Button
-        Button:
-            text: app.get_translations('Back')
+        MDRaisedButton:
+            text: app.get_translation('Back')
             size_hint: None, None
             size: dp(80), dp(30)
-            pos_hint: {'x':0.02, 'top':0.98}
-            background_normal: ''
-            background_color: [0.9, 0.5, 0.2, 1]
-            color: [1, 1, 1, 1]
+            pos_hint: {'x': 0.02, 'top': 0.98}
+            md_bg_color: 0.9, 0.5, 0.2, 1
+            text_color: 1, 1, 1, 1
             font_size: '14sp'
-            radius: [dp(10),]
             on_release: root.go_back()
 
-        # Main Content
         BoxLayout:
             orientation: 'vertical'
             size_hint: 0.9, 0.8
             pos_hint: {'center_x': 0.5, 'center_y': 0.5}
             spacing: dp(20)
 
-            # Header
             Label:
-                text: app.get_translations('Continue as Guest')
+                text: app.get_translation('Continue as Guest')
                 font_size: '60sp'
                 bold: True
                 size_hint_y: None
                 height: self.texture_size[1]
                 halign: 'center'
-                color: [0.2, 0.2, 0.2, 1]
+                color: 0.2, 0.2, 0.2, 1
 
-            # Guest Features
             BoxLayout:
                 orientation: 'vertical'
                 size_hint_y: 0.6
@@ -56,80 +53,86 @@
                 padding: dp(150)
 
                 Label:
-                    text: app.get_translations('You can:')
+                    text: app.get_translation('You can:')
                     font_size: '25sp'
                     bold: True
                     size_hint_y: None
                     height: self.texture_size[1]
-                    color: [0.2, 0.2, 0.2, 1]
+                    color: 0.2, 0.2, 0.2, 1
 
                 Label:
-                    text: "• " + app.get_translations('Browse all sacred sites')
+                    text: "• " + app.get_translation('Browse all sacred sites')
                     font_size: '20sp'
                     size_hint_y: None
                     height: self.texture_size[1]
-                    color: [0.2, 0.2, 0.2, 1]
+                    color: 0.2, 0.2, 0.2, 1
 
                 Label:
-                    text: "• " + app.get_translations('View site details')
+                    text: "• " + app.get_translation('View site details')
                     font_size: '20sp'
                     size_hint_y: None
                     height: self.texture_size[1]
-                    color: [0.2, 0.2, 0.2, 1]
+                    color: 0.2, 0.2, 0.2, 1
 
                 Label:
-                    text: "• " + app.get_translations('Get directions')
+                    text: "• " + app.get_translation('Get directions')
                     font_size: '20sp'
                     size_hint_y: None
                     height: self.texture_size[1]
-                    color: [0.2, 0.2, 0.2, 1]
+                    color: 0.2, 0.2, 0.2, 1
+
+            BoxLayout:
+                orientation: 'vertical'
+                size_hint_y: None
+                spacing: dp(15)
+                padding: dp(0), dp(10)
 
                 Label:
-                    text: app.get_translations('Guest limitations:')
+                    text: app.get_translation('Guest limitations:')
                     font_size: '25sp'
                     bold: True
                     color: 0.8, 0.2, 0.2, 1
                     size_hint_y: None
                     height: self.texture_size[1]
-                    padding_y: dp(10)
 
                 Label:
-                    text: "• " + app.get_translations('Cannot save favorites')
+                    text: "• " + app.get_translation('Cannot save favorites')
                     font_size: '20sp'
                     size_hint_y: None
                     height: self.texture_size[1]
-                    color: [0.2, 0.2, 0.2, 1]
+                    color: 0.2, 0.2, 0.2, 1
 
                 Label:
-                    text: "• " + app.get_translations('No personalized recommendations')
+                    text: "• " + app.get_translation('No personalized recommendations')
                     font_size: '20sp'
                     size_hint_y: None
                     height: self.texture_size[1]
-                    color: [0.2, 0.2, 0.2, 1]
+                    color: 0.2, 0.2, 0.2, 1
 
                 Label:
-                    text: "• " + app.get_translations('Limited access to community features')
+                    text: "• " + app.get_translation('Limited access to community features')
                     font_size: '20sp'
                     size_hint_y: None
                     height: self.texture_size[1]
-                    color: [0.2, 0.2, 0.2, 1]
+                    color: 0.2, 0.2, 0.2, 1
 
-            # Action Buttons
-            BoxLayout:
-                size_hint_y: None
-                height: dp(50)
-                spacing: dp(20)
+        # Action Buttons
+        BoxLayout:
+            size_hint_y: None
+            height: dp(50)
+            spacing: dp(20)
+            pos_hint: {'center_x': 0.5, 'y': 0.05}
 
-                Button:
-                    text: app.get_translations('Explore Now')
-                    background_normal: ''
-                    background_color: [0.3, 0.6, 0.9, 1]
-                    on_release: root.explore_as_guest()
-                    font_size: '20sp'
+            MDRaisedButton:
+                text: app.get_translation('Explore Now')
+                md_bg_color: 0.3, 0.6, 0.9, 1
+                text_color: 1, 1, 1, 1
+                font_size: '20sp'
+                on_release: root.explore_as_guest()
 
-                Button:
-                    text: app.get_translations('Create Account')
-                    background_normal: ''
-                    background_color: [0.9, 0.5, 0.2, 1]
-                    on_release: root.go_to_signup()
-                    font_size: '20sp'
+            MDRaisedButton:
+                text: app.get_translation('Create Account')
+                md_bg_color: 0.9, 0.5, 0.2, 1
+                text_color: 1, 1, 1, 1
+                font_size: '20sp'
+                on_release: root.go_to_signup()

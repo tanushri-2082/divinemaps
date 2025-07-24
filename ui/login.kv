@@ -1,3 +1,7 @@
+# ui/login.kv
+
+#:import MDRaisedButton kivymd.uix.button.MDRaisedButton
+#:import MDCard kivymd.uix.card.MDCard
 #:import dp kivy.metrics.dp
 
 <LoginScreen>:
@@ -37,7 +41,7 @@
             # Title & Tagline
             Label:
                 id: title_label
-                text: app.get_translations('Divine Maps')
+                text: app.get_translation('Divine Maps')
                 font_size: '70sp'
                 bold: True
                 halign: 'center'
@@ -47,7 +51,7 @@
 
             Label:
                 id: tagline_label
-                text: app.get_translations('Spiritual Exploration Made Simple')
+                text: app.get_translation('Spiritual Exploration Made Simple')
                 font_size: '20sp'
                 italic: True
                 halign: 'center'
@@ -68,20 +72,20 @@
 
                     TextInput:
                         id: username_input
-                        hint_text: app.get_translations('Enter username')
+                        hint_text: app.get_translation('Enter username')
                         size_hint: 1, None
                         height: dp(44)
 
                     TextInput:
                         id: password_input
-                        hint_text: app.get_translations('Enter password')
+                        hint_text: app.get_translation('Enter password')
                         password: True
                         size_hint: 1, None
                         height: dp(44)
 
-                    Button:
+                    MDRaisedButton:
                         id: login_button
-                        text: app.get_translations('Login')
+                        text: app.get_translation('Login')
                         size_hint: 1, None
                         height: dp(48)
                         on_release: root.do_login(username_input.text, password_input.text)
@@ -89,7 +93,7 @@
                         background_color: [0.9, 0.5, 0.2, 1]
                         color: [1, 1, 1, 1]
                         font_size: '18sp'
-                        radius: [dp(10)]
+
 
         # 4) Links: Sign Up / Forgot Password / Continue as Guest
         BoxLayout:
@@ -101,7 +105,7 @@
 
             Label:
                 id: signup_label
-                text: "[ref=signup]" + app.get_translations('Sign Up') + "[/ref]"
+                text: "[ref=signup]" + app.get_translation('Sign Up') + "[/ref]"
                 markup: True
                 font_size: '18sp'
                 halign: 'left'
@@ -110,7 +114,7 @@
 
             Label:
                 id: forgot_label
-                text: "[ref=forgot]" + app.get_translations('Forgot Password') + "[/ref]"
+                text: "[ref=forgot]" + app.get_translation('Forgot Password') + "[/ref]"
                 markup: True
                 font_size: '18sp'
                 halign: 'center'
@@ -119,7 +123,7 @@
 
             Label:
                 id: guest_label
-                text: "[ref=guest]" + app.get_translations('Continue as Guest') + "[/ref]"
+                text: "[ref=guest]" + app.get_translation('Continue as Guest') + "[/ref]"
                 markup: True
                 font_size: '18sp'
                 halign: 'right'
@@ -129,7 +133,7 @@
         # 5) Spiritual Quote
         Label:
             id: quote_label
-            text: app.get_translations('Quote')
+            text: app.get_translation('Quote')
             font_size: '18sp'
             italic: True
             halign: 'center'
@@ -138,18 +142,28 @@
             height: self.texture_size[1]
             pos_hint: {'center_x': .5, 'y': .10}
 
-        # 6) Language Selector
-        Spinner:
-            id: lang_selector
-            text: app.locale
-            values: ['en', 'hi', 'kn']
-            background_normal: ''
-            background_color: [0.9, 0.5, 0.2, 1]
-            color: [1, 1, 1, 1]
+        # 6) Language Selector (top‑right)
+        MDCard:
             size_hint: None, None
             size: dp(80), dp(30)
             pos_hint: {'right': .98, 'top': .98}
-            on_text: app.set_locale(self.text)
+            md_bg_color: [0.9, 0.5, 0.2, 1]
+            elevation: 4
+            padding: 0
+
+            Spinner:
+                id: lang_selector
+                text: app.locale
+                values: ['en','hi','kn']
+                size_hint: 1, 1
+                background_normal: ''
+                background_color: [0, 0, 0, 0]
+                color: [1, 1, 1, 1]
+                on_text:
+                    app.set_locale(self.text)
+                    root.update_translations()
+
+
 
         # 7) Footer: Version & Legal
         BoxLayout:
@@ -160,14 +174,14 @@
 
             Label:
                 id: version_label
-                text: app.get_translations('Version v1.0.0')
+                text: app.get_translation('Version v1.0.0')
                 font_size: '12sp'
                 color: [0.5, 0.5, 0.5, 1]
                 halign: 'left'
 
             Label:
                 id: terms_label
-                text: "[ref=terms]" + app.get_translations('Terms') + "[/ref] | " + "[ref=privacy]" + app.get_translations('Privacy') + "[/ref]"
+                text: "[ref=terms]" + app.get_translation('Terms') + "[/ref] | " + "[ref=privacy]" + app.get_translation('Privacy') + "[/ref]"
                 markup: True
                 font_size: '12sp'
                 color: [0.5, 0.5, 0.5, 1]
@@ -175,3 +189,16 @@
                 on_ref_press:
                     if args[1] == 'terms': root.open_terms()
                     if args[1] == 'privacy': root.open_privacy()
+        # help button top‑left
+        MDRaisedButton:
+            text: app.get_translation('Help')
+            size_hint: None, None
+            size: dp(80), dp(30)
+            pos_hint: {'x': 0.02, 'top': 0.98}
+            md_bg_color: [0.9,0.5,0.2,1]
+            text_color: [1,1,1,1]
+            font_size: '14sp'
+            elevation: 4
+            on_release:
+                root.manager.transition.direction = 'left'
+                root.manager.current = 'help'

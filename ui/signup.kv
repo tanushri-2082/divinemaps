@@ -1,4 +1,10 @@
+# ui/signup.kv
+
+#:import MDRaisedButton kivymd.uix.button.MDRaisedButton
 #:import dp kivy.metrics.dp
+#:import MDLabel kivymd.uix.label.MDLabel
+#:import TextInput kivy.uix.textinput.TextInput
+#:import Spinner kivy.uix.spinner.Spinner
 
 <SignUpScreen>:
     name: 'signup'
@@ -11,7 +17,6 @@
             size: self.size
 
     FloatLayout:
-        # Background image
         Image:
             source: 'data/bg.jpg'
             allow_stretch: True
@@ -20,90 +25,96 @@
             size: root.size
             pos: root.pos
 
-        # Back button
-        Button:
-            text: "Back"
+        MDRaisedButton:
+            text: app.get_translation('Back')
             size_hint: None, None
             size: dp(80), dp(30)
             pos_hint: {'x': 0.02, 'top': 0.98}
-            background_normal: ''
-            background_color: [0.9, 0.5, 0.2, 1]
             on_release: root.go_back()
 
-        # Form container
-        BoxLayout:
-            orientation: 'vertical'
-            size_hint: 0.4, None
-            height: dp(550)
-            pos_hint: {'center_x': 0.5, 'center_y': 0.5}
-            spacing: dp(12)
-            padding: dp(20), dp(20)
+        ScrollView:
+            size_hint: 0.9, 0.9
+            pos_hint: {'center_x': .5, 'center_y': .5}
 
-            Label:
-                text: "Sign Up"
-                font_size: '60sp'
-                bold: True
-                halign: 'center'
-                size_hint_y: None
-                height: self.texture_size[1]
-
-            TextInput:
-                id: username_input
-                hint_text: "Username"
-                size_hint_y: None
-                height: dp(40)
-
-            TextInput:
-                id: email_input
-                hint_text: "Email"
-                size_hint_y: None
-                height: dp(40)
-
-            TextInput:
-                id: password_input
-                hint_text: "Password"
-                password: True
-                size_hint_y: None
-                height: dp(40)
-
-            TextInput:
-                id: confirm_password_input
-                hint_text: "Confirm Password"
-                password: True
-                size_hint_y: None
-                height: dp(40)
-
-            # Security Question Spinner
             BoxLayout:
-                orientation: 'horizontal'
+                orientation: 'vertical'
                 size_hint_y: None
-                height: dp(50)
-                spacing: dp(10)
+                height: self.minimum_height
+                padding: dp(20)
+                spacing: dp(15)
 
-                Label:
-                    text: "Security Question:"
-                    size_hint_x: 0.4
-                    halign: 'right'
-                    valign: 'middle'
+                MDLabel:
+                    text: app.get_translation('Sign Up')
+                    font_size: '60sp'
+                    bold: True
+                    halign: 'center'
+                    size_hint_y: None
+                    height: self.texture_size[1]
 
-                Spinner:
-                    id: security_question_spinner
-                    text: "Select a question"
-                    size_hint_x: 0.6
-                    values: root.security_questions
+                TextInput:
+                    id: username_input
+                    hint_text: app.get_translation('Enter username')
+                    size_hint_y: None
+                    height: dp(50)
+                    multiline: False
+                    padding: [dp(10), 0]
 
-            # Security Answer
-            TextInput:
-                id: security_answer_input
-                hint_text: "Answer to Security Question"
-                size_hint_y: None
-                height: dp(40)
+                TextInput:
+                    id: email_input
+                    hint_text: app.get_translation('Enter email')
+                    size_hint_y: None
+                    height: dp(50)
+                    multiline: False
+                    input_type: 'mail'
+                    keyboard_suggestions: False
+                    input_filter: app.email_filter
+                    padding: [dp(10), 0]
 
-            Button:
-                text: "SIGN UP"
-                size_hint_y: None
-                height: dp(50)
-                on_release: root.on_signup_button()
-                background_normal: ''
-                background_color: [0.9, 0.5, 0.2, 1]
-                font_size: '18sp'
+                TextInput:
+                    id: password_input
+                    hint_text: app.get_translation('Enter password')
+                    password: True
+                    size_hint_y: None
+                    height: dp(50)
+                    multiline: False
+                    padding: [dp(10), 0]
+
+                TextInput:
+                    id: confirm_password_input
+                    hint_text: app.get_translation('Confirm password')
+                    password: True
+                    size_hint_y: None
+                    height: dp(50)
+                    multiline: False
+                    padding: [dp(10), 0]
+
+                BoxLayout:
+                    orientation: 'horizontal'
+                    size_hint_y: None
+                    height: dp(50)
+                    spacing: dp(10)
+
+                    MDLabel:
+                        text: app.get_translation('Security Question:')
+                        size_hint_x: 0.4
+                        halign: 'right'
+
+                    Spinner:
+                        id: security_question_spinner
+                        size_hint_x: 0.6
+                        values: root.question_list
+
+                TextInput:
+                    id: security_answer_input
+                    hint_text: app.get_translation('Your answer')
+                    size_hint_y: None
+                    height: dp(50)
+                    multiline: False
+                    padding: [dp(10), 0]
+
+                MDRaisedButton:
+                    text: app.get_translation('Sign Up')
+                    size_hint_y: None
+                    height: dp(60)
+                    md_bg_color: [0.9, 0.5, 0.2, 1]
+                    on_release: root.on_signup_button()

@@ -1,0 +1,34 @@
+# ui/site_detail.kv
+
+#:import dp kivy.metrics.dp
+#:import MDTopAppBar kivymd.uix.toolbar.MDTopAppBar
+#:import ScrollView kivy.uix.scrollview.ScrollView
+#:import MDLabel kivymd.uix.label.MDLabel
+#:import MDRaisedButton kivymd.uix.button.MDRaisedButton
+
+<SiteDetailScreen>:
+    name: 'site_detail'
+    BoxLayout:
+        orientation: 'vertical'
+
+        MDTopAppBar:
+            title: app.get_translation('Site Details')
+            left_action_items: [['arrow-left', lambda x: setattr(root.manager, 'current', 'site_list')]]
+            elevation: 4
+
+        ScrollView:
+            MDLabel:
+                id: site_content
+                text: ''
+                markup: True
+                size_hint_y: None
+                height: self.texture_size[1]
+                padding: dp(20)
+                font_size: '16sp'
+
+        MDRaisedButton:
+            text: app.get_translation('Navigate to Map')
+            size_hint: None, None
+            size: dp(200), dp(50)
+            pos_hint: {'center_x': 0.5}
+            on_release: root.navigate_to_map()

@@ -1,11 +1,19 @@
+# ui/home.kv
+
+#:import MDRaisedButton kivymd.uix.button.MDRaisedButton
+#:import MDIcon kivymd.uix.label.MDIcon
+#:import MDBoxLayout kivymd.uix.boxlayout.MDBoxLayout
+#:import dp kivy.metrics.dp
+#:import MDTopAppBar kivymd.uix.toolbar.MDTopAppBar
+
 <HomeScreen>:
     name: 'home'
+
     FloatLayout:
         Image:
             source: 'data/bg.jpg'
-            allow_stretch: True
-            keep_ratio: False
-            opacity: 0.3
+            fit_mode: 'cover'
+            opacity: .3
             size: root.size
             pos: root.pos
 
@@ -13,14 +21,13 @@
         orientation: 'vertical'
         size_hint: None, None
         size: dp(170), dp(170)
-        pos_hint: {"center_x": 0.5, "center_y":0.7}
+        pos_hint: {"center_x": .5, "center_y": .7}
         padding: dp(10)
 
         Image:
-            source: "data/logo.jpg"
+            source: 'data/logo.jpg'
+            fit_mode: 'contain'
             size_hint: 1, 1
-            allow_stretch: True
-            keep_ratio: True
 
     MDBoxLayout:
         orientation: 'vertical'
@@ -32,35 +39,34 @@
             font_style: "H5"
             size_hint_y: None
             height: dp(60)
+            padding: [0, dp(10)]
 
         MDTopAppBar:
             title: "Divine Maps"
-            elevation: 10
-            left_action_items: [['menu', lambda x: app.root.get_screen('home').show_user_profile()]]
-            right_action_items: [['cog', root.go_to_settings]]
-
+            left_action_items: [['menu', lambda x: root.show_user_profile()]]
+            right_action_items: [['cog', lambda x: root.go_to_settings()]]
 
         MDBoxLayout:
             orientation: 'vertical'
             padding: dp(30)
             spacing: dp(20)
-            pos_hint: {'center_y': 0.5}
+            pos_hint: {'center_y': .5}
             size_hint_y: 1
 
             MDGridLayout:
                 cols: 2
                 spacing: dp(20)
                 size_hint: None, None
-                pos_hint: {"center_x": 0.5}
-                height: self.minimum_height
-                width: dp(500)
+                size: dp(500), self.minimum_height
+                pos_hint: {"center_x": .5}
 
                 MDRaisedButton:
-                    on_release: root.manager.current = 'explore'
+                    on_press: root.manager.current = 'site_list'
                     size_hint: None, None
                     size: dp(250), dp(80)
+                    md_bg_color: self.theme_cls.primary_color
                     MDBoxLayout:
-                        orientation: "horizontal"
+                        orientation: 'horizontal'
                         spacing: dp(10)
                         padding: dp(10)
                         MDIcon:
@@ -71,11 +77,12 @@
                             halign: "center"
 
                 MDRaisedButton:
-                    on_release: root.go_to_favorites()
+                    on_press: root.go_to_favorites()
                     size_hint: None, None
                     size: dp(250), dp(80)
+                    md_bg_color: self.theme_cls.primary_color
                     MDBoxLayout:
-                        orientation: "horizontal"
+                        orientation: 'horizontal'
                         spacing: dp(10)
                         padding: dp(10)
                         MDIcon:
@@ -86,11 +93,12 @@
                             halign: "center"
 
                 MDRaisedButton:
-                    on_release: root.go_to_planner()
+                    on_press: root.go_to_planner()
                     size_hint: None, None
                     size: dp(250), dp(80)
+                    md_bg_color: self.theme_cls.primary_color
                     MDBoxLayout:
-                        orientation: "horizontal"
+                        orientation: 'horizontal'
                         spacing: dp(10)
                         padding: dp(10)
                         MDIcon:
@@ -101,11 +109,12 @@
                             halign: "center"
 
                 MDRaisedButton:
-                    on_release: root.go_to_log()
+                    on_press: root.go_to_log()
                     size_hint: None, None
                     size: dp(250), dp(80)
+                    md_bg_color: self.theme_cls.primary_color
                     MDBoxLayout:
-                        orientation: "horizontal"
+                        orientation: 'horizontal'
                         spacing: dp(10)
                         padding: dp(10)
                         MDIcon:
@@ -120,18 +129,15 @@
                 icon: "cog"
                 size_hint: None, None
                 size: dp(200), dp(50)
-                pos_hint: {'center_x': 0.5}
-                on_release: root.go_to_settings()
+                pos_hint: {'center_x': .5}
+                on_press: root.go_to_settings()
 
             MDRaisedButton:
                 text: "Logout"
                 icon: "logout"
                 size_hint: None, None
                 size: dp(200), dp(50)
-                pos_hint: {'center_x': 0.5}
-                on_release:
+                pos_hint: {'center_x': .5}
+                on_press:
                     app.current_user_id = None
                     root.manager.current = 'login'
-
-            MDRaisedButton:
-                on_release: root.go_to_explore()  # ← update this line

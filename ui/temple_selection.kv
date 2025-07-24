@@ -1,0 +1,21 @@
+<TempleSelectionScreen>:
+    name: 'temple_selection'
+
+    BoxLayout:
+        orientation: 'vertical'
+
+        MDTopAppBar:
+            title: "Choose a Temple"
+            left_action_items: [["arrow-left", lambda x: setattr(root.manager, 'current', 'home')]]
+
+        MDLabel:
+            text: "Temple selection screen coming soon..."
+            halign: "center"
+            font_style: "H6"
+
+        MDRaisedButton:
+            text: "Back"
+            size_hint: None, None
+            size: dp(120), dp(40)
+            pos_hint: {"center_x": 0.5}
+            on_release: root.manager.current = 'home'

@@ -1,3 +1,7 @@
+# ui/terms.kv
+#:import MDRaisedButton kivymd.uix.button.MDRaisedButton
+#:import dp kivy.metrics.dp
+
 <TermsScreen>:
     name: 'terms'
 
@@ -19,8 +23,8 @@
             pos: root.pos
 
         # Back Button
-        Button:
-            text: app.get_translations('Back')
+        MDRaisedButton:
+            text: app.get_translation('Back')
             size_hint: None, None
             size: dp(80), dp(30)
             pos_hint: {'x':0.02, 'top':0.98}
@@ -28,7 +32,6 @@
             background_color: [0.9, 0.5, 0.2, 1]
             color: [1, 1, 1, 1]
             font_size: '14sp'
-            radius: [dp(10),]
             on_release: root.go_back()
 
         # Content
@@ -47,7 +50,7 @@
                 # Title Label: each property on its own line
                 Label:
                     id: terms_title
-                    text: app.get_translations('Terms and Conditions')
+                    text: app.get_translation('Terms and Conditions')
                     color: [0.2, 0.2, 0.2, 1]
                     font_size: '60sp'
                     bold: True
@@ -57,7 +60,7 @@
 
                 Label:
                     id: privacy_content_label
-                    text: app.get_translations('terms_content')
+                    text: app.get_translation('terms_content')
                     color: [0.2, 0.2, 0.2, 1]
                     font_size: '20sp'
                     size_hint_y: None
@@ -65,3 +68,16 @@
                     text_size: self.width, None
                     halign: 'left'
                     valign: 'top'
+
+
+    # Back button at top left
+    MDRaisedButton:
+        text: app.get_translation('Back')
+        size_hint: None, None
+        size: dp(80), dp(30)
+        pos_hint: {'x':0.02, 'top':0.98}
+        background_normal: ''
+        background_color: [0.9, 0.5, 0.2, 1]
+        color: [1, 1, 1, 1]
+        font_size: '14sp'
+        on_release: root.go_back()

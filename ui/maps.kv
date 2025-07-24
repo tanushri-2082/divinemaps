@@ -1,0 +1,18 @@
+<MapsScreen>:
+    name: 'maps'
+    BoxLayout:
+        orientation: 'vertical'
+
+        MDTopAppBar:
+            title: "Location"
+            left_action_items: [["arrow-left", root.go_back]]
+
+        MapView:
+            id: map_view
+
+        MDRaisedButton:
+            text: "Back"
+            size_hint: None, None
+            size: dp(100), dp(40)
+            pos_hint: {'center_x': 0.5}
+            on_release: root.go_back()

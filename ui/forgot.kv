@@ -1,22 +1,18 @@
+# ui/forgot.kv
+
+#:import MDRaisedButton kivymd.uix.button.MDRaisedButton
 #:import dp kivy.metrics.dp
 
 <ForgotPasswordScreen>:
     name: 'forgot'
-
-    ## ─── BACKGROUND───────────────────────────────────
     canvas.before:
-        # 1) White background
         Color:
             rgba: 1, 1, 1, 1
         Rectangle:
             pos: self.pos
             size: self.size
 
-
-
-    ## ─── OPTIONAL: Background image (uncomment if desired) ─────────────
     FloatLayout:
-        # 1) Background Image (faded temple silhouette)
         Image:
             source: 'data/bg.jpg'
             allow_stretch: True
@@ -25,86 +21,95 @@
             size: root.size
             pos: root.pos
 
-    ## ─── “← Back” BUTTON AT TOP-LEFT ───────────────────────────────────
-    Button:
-        text: "Back"
-        size_hint: None, None
-        size: dp(80), dp(30)
-        pos_hint: {'x':0.02, 'top':0.98}
-        background_normal: ''
-        background_color: [0.9, 0.5, 0.2, 1]
-        color: [1, 1, 1, 1]
-        font_size: '14sp'
-        radius: [dp(10),]
-        on_release: root.go_back()
+        MDRaisedButton:
+            text: app.get_translation('Back')
+            size_hint: None, None
+            size: dp(80), dp(30)
+            pos_hint: {'x': 0.02, 'top': 0.98}
+            md_bg_color: 0.9, 0.5, 0.2, 1
+            text_color: 1, 1, 1, 1
+            font_size: '14sp'
+            on_release: root.go_back()
 
-    ## ─── FORM CONTENT ─────────────────────────────────────────────────
-    BoxLayout:
-        orientation: 'vertical'
-        size_hint: .4, None
-        height: dp(300)
-        pos_hint: {'center_x': .5, 'center_y': .5}
-        spacing: dp(12)
-        padding: [dp(20), dp(20)]
+        BoxLayout:
+            orientation: 'vertical'
+            size_hint: 0.4, None
+            height: dp(300)
+            pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+            spacing: dp(12)
+            padding: dp(20)
 
-        # ─── Title “FORGOT PASSWORD” ─────────────────────────────────
-        Label:
-            text: "Forgot Password"
-            font_size: '60sp'
-            bold: True
-            color: [0.2, 0.2, 0.2, 1]
-            size_hint_y: None
-            height: self.texture_size[1]
-            halign: 'center'
-            valign: 'middle'
+            Label:
+                text: app.get_translation('Forgot Password')
+                font_size: '60sp'
+                bold: True
+                color: 0.2, 0.2, 0.2, 1
+                size_hint_y: None
+                height: self.texture_size[1]
+                halign: 'center'
+                valign: 'middle'
 
-        # ─── Email ──────────────────────────────────────────────────
-        TextInput:
-            id: email_input
-            hint_text: "Email"
-            size_hint_y: None
-            height: dp(40)
-            multiline: False
-            input_type: 'text'
-            padding: [dp(10), dp(10)]
-            background_normal: ''
-            background_color: [1, 1, 1, 1]
-            foreground_color: [0, 0, 0, 1]
+            TextInput:
+                id: email_input
+                hint_text: app.get_translation('Email')
+                size_hint_y: None
+                height: dp(40)
+                multiline: False
+                padding: dp(10), dp(10)
+                background_normal: ''
+                background_color: 1, 1, 1, 1
+                foreground_color: 0, 0, 0, 1
 
-        # ─── New Password ─────────────────────────────────────────────
-        TextInput:
-            id: new_password_input
-            hint_text: "New Password"
-            password: True
-            size_hint_y: None
-            height: dp(40)
-            multiline: False
-            padding: [dp(10), dp(10)]
-            background_normal: ''
-            background_color: [1, 1, 1, 1]
-            foreground_color: [0, 0, 0, 1]
+            Label:
+                id: security_question_label
+                text: ''
+                opacity: 0
+                disabled: True
+                size_hint_y: None
+                height: dp(40)
+                color: 0.2, 0.2, 0.2, 1
+                font_size: '16sp'
+                text_size: self.width, None
+                halign: 'left'
+                valign: 'middle'
 
-        # ─── Confirm New Password ───────────────────────────────────
-        TextInput:
-            id: confirm_new_password_input
-            hint_text: "Confirm New Password"
-            password: True
-            size_hint_y: None
-            height: dp(40)
-            multiline: False
-            padding: [dp(10), dp(10)]
-            background_normal: ''
-            background_color: [1, 1, 1, 1]
-            foreground_color: [0, 0, 0, 1]
+            TextInput:
+                id: security_answer_input
+                hint_text: app.get_translation('Your answer')
+                opacity: 0
+                disabled: True
+                size_hint_y: None
+                height: dp(40)
 
-        # ─── RESET PASSWORD Button (Hot Pink) ───────────────────────
-        Button:
-            text: "Reset Password"
-            size_hint_y: None
-            height: dp(50)
-            on_release: root.on_reset_button()
-            background_normal: ''
-            background_color: [0.9, 0.5, 0.2, 1]
-            color: [1, 1, 1, 1]
-            font_size: '18sp'
-            radius: [dp(10),]
+            TextInput:
+                id: new_password_input
+                hint_text: app.get_translation('New Password')
+                password: True
+                size_hint_y: None
+                height: dp(40)
+                multiline: False
+                padding: dp(10), dp(10)
+                background_normal: ''
+                background_color: 1, 1, 1, 1
+                foreground_color: 0, 0, 0, 1
+
+            TextInput:
+                id: confirm_new_password_input
+                hint_text: app.get_translation('Confirm New Password')
+                password: True
+                size_hint_y: None
+                height: dp(40)
+                multiline: False
+                padding: dp(10), dp(10)
+                background_normal: ''
+                background_color: 1, 1, 1, 1
+                foreground_color: 0, 0, 0, 1
+
+            MDRaisedButton:
+                text: app.get_translation('Reset Password')
+                size_hint_y: None
+                height: dp(50)
+                md_bg_color: 0.9, 0.5, 0.2, 1
+                text_color: 1, 1, 1, 1
+                font_size: '18sp'
+                on_release: root.on_reset_button()
