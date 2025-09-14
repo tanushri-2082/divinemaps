@@ -4,6 +4,7 @@ import mysql.connector
 from mysql.connector import Error, IntegrityError
 from app.db import get_connection
 from app.db import get_connection as _real_connection
+from .db import execute_query, fetch_all
 
 
 class DataManager:
@@ -246,6 +247,22 @@ class DataManager:
         """
         return DataManager._execute_update(query, (user_id, feedback_text))
 
+    @staticmethod
+    def add_favorite(user_id, site_name):
+        query = "INSERT IGNORE INTO favorites (user_id, site_name) VALUES (%s, %s)"
+        return DataManager._execute_update(query, (user_id, site_name))
+
+    @staticmethod
+    def remove_favorite(user_id, site_name):
+        query = "DELETE FROM favorites WHERE user_id = %s AND site_name = %s"
+        return DataManager._execute_update(query, (user_id, site_name))
+
+    @staticmethod
+    def fetch_favorites(user_id):
+        query = "SELECT site_name FROM favorites WHERE user_id = %s"
+        result = DataManager._execute_query(query, (user_id,))
+        return [row['site_name'] for row in result] if result else []
+
 
 # Module-level exports
 fetch_all_sites = DataManager.fetch_all_sites
@@ -267,3 +284,6 @@ submit_feedback = DataManager.submit_feedback
 toggle_explore_mode = DataManager.toggle_explore_mode
 update_user_address = DataManager.update_user_address
 update_username = DataManager.update_username
+add_favorite = DataManager.add_favorite
+remove_favorite = DataManager.remove_favorite
+fetch_favorites = DataManager.fetch_favorites

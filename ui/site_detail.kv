@@ -26,9 +26,18 @@
                 padding: dp(20)
                 font_size: '16sp'
 
-        MDRaisedButton:
-            text: app.get_translation('Navigate to Map')
-            size_hint: None, None
-            size: dp(200), dp(50)
-            pos_hint: {'center_x': 0.5}
-            on_release: root.navigate_to_map()
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(50)
+            spacing: dp(10)
+
+            MDRaisedButton:
+                id: favorite_button
+                text: "Add to Favorites"
+                on_release: root.toggle_favorite()
+
+            MDRaisedButton:
+                text: "View on Map"
+                on_release: root.navigate_to_map()
+

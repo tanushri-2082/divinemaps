@@ -1,0 +1,31 @@
+<FavoritesScreen>:
+    name: 'favorites'
+
+    BoxLayout:
+        orientation: 'vertical'
+        spacing: dp(10)
+        padding: dp(20)
+
+        ScrollView:
+            GridLayout:
+                id: fav_list
+                cols: 1
+                spacing: dp(10)
+                size_hint_y: None
+                height: self.minimum_height
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(60)
+            spacing: dp(10)
+
+            MDRaisedButton:
+                text: "Clear All"
+                md_bg_color: (1, 0, 0, 1)
+                on_release: root.clear_all()
+
+            MDRaisedButton:
+                text: "Back to Home"
+                on_release:
+                    root.manager.transition.direction = 'right'
+                    root.manager.current = 'home'

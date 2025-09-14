@@ -22,6 +22,7 @@ from app.screens import (
     SiteDetailScreen,
     SiteListScreen,
     TempleSelectionScreen,
+    FavoritesScreen
 )
 
 class DivineMapsApp(MDApp):
@@ -85,7 +86,7 @@ class DivineMapsApp(MDApp):
             'login', 'signup', 'details', 'terms', 'privacy',
             'forgot', 'home', 'guest', 'settings', 'religion',
             'help', 'maps', 'site_detail', 'site_list',
-            'temple_selection'
+            'temple_selection','favorites'
         ]
         for name in kv_files:
             Builder.load_file(os.path.join(kv_dir, f"{name}.kv"))
@@ -107,6 +108,7 @@ class DivineMapsApp(MDApp):
         sm.add_widget(SiteDetailScreen(name='site_detail'))
         sm.add_widget(SiteListScreen(name='site_list'))
         sm.add_widget(TempleSelectionScreen(name='temple_selection'))
+        sm.add_widget(FavoritesScreen(name='favorites'))
 
         return sm
 

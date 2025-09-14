@@ -4,6 +4,8 @@ import hashlib
 from datetime import datetime
 import requests
 import os
+from kivymd.uix.toolbar import MDTopAppBar
+
 
 from kivy.app import App
 from kivy.metrics import dp
@@ -29,13 +31,92 @@ from kivymd.uix.list import OneLineListItem
 from kivymd.uix.label import MDIcon
 from kivymd.uix.screen import MDScreen
 from app.religion_data import RELIGION_CONTENT
+
 from app.data_manager import (
     validate_user_credentials, register_user, get_user_by_email,
     update_password, update_user_details, update_user_religion,
     fetch_sites_by_religion, fetch_all_sites,
     submit_rating, submit_feedback, get_user_by_id,
-    toggle_explore_mode, update_user_address
+    toggle_explore_mode, update_user_address,
+    add_favorite, remove_favorite, fetch_favorites  # ✅ This should now work
 )
+
+
+
+
+def get_favorites():
+    app = App.get_running_app()
+    return fetch_favorites(app.current_user_id)
+
+
+def add_to_favorites(site_name, parent_layout):
+    app = App.get_running_app()
+    add_favorite(app.current_user_id, site_name)
+
+    content = BoxLayout(orientation='vertical', spacing=10, padding=10)
+    content.add_widget(Label(
+        text=f"{site_name} has been added to your favs",
+        color=(0, 0, 0, 1),
+        halign='center',
+        valign='middle'
+    ))
+
+    btn_layout = BoxLayout(size_hint_y=None, height=40, spacing=10)
+    undo_btn = MDRaisedButton(text="Undo", md_bg_color=(1, 0.3, 0.3, 1), text_color=(1, 1, 1, 1))
+    view_btn = MDRaisedButton(text="View Favorites", md_bg_color=(0.2, 0.5, 1, 1), text_color=(1, 1, 1, 1))
+
+    btn_layout.add_widget(undo_btn)
+    btn_layout.add_widget(view_btn)
+    content.add_widget(btn_layout)
+
+    popup = Popup(title="Added to Favorites", content=content, size_hint=(0.6, 0.3))
+
+    def undo_action(instance):
+        remove_favorite(app.current_user_id, site_name)
+        popup.dismiss()
+
+    def go_to_favs(instance):
+        popup.dismiss()
+        parent_layout.manager.current = 'favorites'
+
+    undo_btn.bind(on_release=undo_action)
+    view_btn.bind(on_release=go_to_favs)
+    popup.open()
+
+class FavoritesScreen(Screen):
+    def on_pre_enter(self):
+        self.refresh_favorites()
+
+    def refresh_favorites(self):
+        self.ids.fav_list.clear_widgets()
+        app = App.get_running_app()
+        favs = fetch_favorites(app.current_user_id)
+
+        for site in favs:
+            item = BoxLayout(orientation='horizontal', size_hint_y=None, height=60, spacing=10,
+                             padding=[10, 10, 10, 10])
+
+            site_label = Label(text=site, color=(0, 0, 0, 1), halign='left', valign='middle', size_hint=(0.7, 1))
+            site_label.bind(size=site_label.setter('text_size'))
+
+            delete_btn = MDRaisedButton(text="Delete", size_hint=(0.3, 1), md_bg_color=(0.5, 0, 0, 1),
+                                        text_color=(1, 1, 1, 1))
+            delete_btn.bind(on_release=lambda btn, s=site: self.remove_fav(s))
+
+            item.add_widget(site_label)
+            item.add_widget(delete_btn)
+            self.ids.fav_list.add_widget(item)
+
+    def remove_fav(self, site):
+        app = App.get_running_app()
+        remove_favorite(app.current_user_id, site)
+        self.refresh_favorites()
+
+    def clear_all(self):
+        app = App.get_running_app()
+        for site in fetch_favorites(app.current_user_id):
+            remove_favorite(app.current_user_id, site)
+        self.refresh_favorites()
 
 
 class LoginScreen(Screen):
@@ -485,7 +566,11 @@ class HomeScreen(Screen):
         self.manager.current = 'settings'
 
     def go_to_favorites(self, *args):
-        print("Favorites clicked")
+        app = App.get_running_app()
+        if hasattr(app, 'current_user_id') and app.current_user_id:
+            self.manager.current = 'favorites'
+        else:
+            self.show_popup("Error", "Please login to view favorites")
 
     def go_to_planner(self, *args):
         print("Planner clicked")
@@ -907,9 +992,37 @@ class SettingsScreen(Screen):
         ).open()
 
 class HelpScreen(Screen):
-    def go_back(self):
-        self.manager.transition.direction = 'right'
-        self.manager.current = 'login'
+    def on_pre_enter(self, *args):
+        # Put your multiline help text here (Python handles multiline strings safely)
+        help_text = (
+            "Welcome to DivineMaps!\n\n"
+            "• Login or Sign Up to access all features.\n"
+            "• Use the Home screen to explore sites.\n"
+            "• Add sites to Favorites to access them quickly.\n"
+            "• Update your details in Settings.\n"
+            "• Explore religious info in the Religion section.\n"
+            "• Use Maps to view temple locations.\n\n"
+            "For any issues, please contact our support team at support@example.com."
+        )
+
+        # assign to the label defined in KV
+        try:
+            self.ids.help_label.text = help_text
+        except Exception as e:
+            print("Error setting help text:", e)
+
+        # adjust label height after textures are calculated
+        Clock.schedule_once(self._update_label_height, 0)
+
+    def _update_label_height(self, dt):
+        lbl = self.ids.get('help_label')
+        if lbl:
+            # texture_size[1] contains height needed for the text
+            try:
+                lbl.height = lbl.texture_size[1]
+            except Exception:
+                pass
+
 
 class TempleSelectionScreen(Screen):
     def on_enter(self):
@@ -983,6 +1096,7 @@ class SiteListScreen(Screen):
 class SiteDetailScreen(Screen):
     def on_enter(self):
         self.display_details()
+        self.update_favorite_button()
 
     def display_details(self):
         app = App.get_running_app()
@@ -991,11 +1105,69 @@ class SiteDetailScreen(Screen):
             f"[b]Name:[/b] {site.get('name', 'N/A')}\n"
             f"[b]Religion:[/b] {site.get('religion', 'N/A')}\n"
             f"[b]Address:[/b] {site.get('address', 'N/A')}\n"
+            f"[b]District:[/b] {site.get('district', 'N/A')}\n"
             f"[b]Description:[/b] {site.get('description', 'N/A')}\n"
             f"[b]Latitude:[/b] {site.get('latitude', 'N/A')}\n"
-            f"[b]Longitude:[/b] {site.get('longitude', 'N/A')}"
+            f"[b]Longitude:[/b] {site.get('longitude', 'N/A')}\n"
+            f"[b]Built in:[/b] {site.get('built_in_year', 'N/A')}"
+            f"[b]Diety or Figure:[/b] {site.get('diety_or_figure', 'N/A')}\n"
+            f"[b]Architectural Style:[/b] {site.get('architecture_style', 'N/A')}\n"
+            f"[b]History:[/b] {site.get('history', 'N/A')}\n"
+            f"[b]Entry Fee:[/b] {site.get('entry_fee', 'N/A')}\n"
+            f"[b]Timings:[/b] {site.get('timings', 'N/A')}\n"
+            f"[b]Additional Information:[/b] {site.get('additionals', 'N/A')}"
         )
         self.ids.site_content.text = details
+
+    def update_favorite_button(self):
+        app = App.get_running_app()
+        site = getattr(app, 'selected_site', {})
+        site_name = site.get('name', '')
+
+        if hasattr(app, 'current_user_id') and app.current_user_id:
+            favorites = fetch_favorites(app.current_user_id)
+            is_favorite = site_name in favorites
+
+            # Update button text based on favorite status
+            if is_favorite:
+                self.ids.favorite_button.text = "Remove from Favorites"
+                self.ids.favorite_button.md_bg_color = (1, 0, 0, 1)  # Red color
+            else:
+                self.ids.favorite_button.text = "Add to Favorites"
+                self.ids.favorite_button.md_bg_color = (0, 0.5, 0, 1)  # Green color
+        else:
+            self.ids.favorite_button.text = "Login to Add Favorites"
+            self.ids.favorite_button.md_bg_color = (0.5, 0.5, 0.5, 1)  # Gray color
+
+    def toggle_favorite(self):
+        app = App.get_running_app()
+        site = getattr(app, 'selected_site', {})
+        site_name = site.get('name', '')
+
+        if not site_name:
+            return
+
+        if not hasattr(app, 'current_user_id') or not app.current_user_id:
+            self.show_popup("Error", "Please login to add favorites")
+            return
+
+        favorites = fetch_favorites(app.current_user_id)
+        is_favorite = site_name in favorites
+
+        if is_favorite:
+            remove_favorite(app.current_user_id, site_name)
+        else:
+            add_to_favorites(site_name, self)
+
+        # Update button appearance
+        self.update_favorite_button()
+
+    def show_popup(self, title, message):
+        Popup(
+            title=title,
+            content=Label(text=message),
+            size_hint=(0.6, 0.4)
+        ).open()
 
     def navigate_to_map(self):
         self.manager.current = 'maps'
