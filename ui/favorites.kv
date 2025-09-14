@@ -1,31 +1,73 @@
+#:import dp kivy.metrics.dp
+#:import MDRaisedButton kivymd.uix.button.MDRaisedButton
+#:import MDTopAppBar kivymd.uix.toolbar.MDTopAppBar
+#:import MDLabel kivymd.uix.label.MDLabel
+#:import MDCard kivymd.uix.card.MDCard
+
 <FavoritesScreen>:
     name: 'favorites'
 
     BoxLayout:
         orientation: 'vertical'
         spacing: dp(10)
-        padding: dp(20)
+        padding: dp(16)
+
+        MDTopAppBar:
+            title: "Favorites"
+            # safe callback: use setattr to change manager.current
+            left_action_items: [["arrow-left", lambda x: setattr(root.manager, 'current', 'home')]]
 
         ScrollView:
+            do_scroll_x: False
+            do_scroll_y: True
+
             GridLayout:
                 id: fav_list
                 cols: 1
                 spacing: dp(10)
                 size_hint_y: None
                 height: self.minimum_height
+                padding: dp(6)
+
+                # initial empty-state entry — your screen code will clear and fill this at runtime
+                MDCard:
+                    size_hint_y: None
+                    height: dp(80)
+                    padding: dp(12)
+                    radius: [12,]
+                    elevation: 2
+
+                    BoxLayout:
+                        orientation: 'vertical'
+                        MDLabel:
+                            text: "No favorites yet"
+                            halign: 'left'
+                            theme_text_color: "Secondary"
+                            font_style: "Subtitle1"
+                        MDLabel:
+                            text: "Add places you like to access them quickly."
+                            halign: 'left'
+                            theme_text_color: "Hint"
+                            font_style: "Caption"
 
         BoxLayout:
             size_hint_y: None
             height: dp(60)
             spacing: dp(10)
+            padding: [0, dp(6), 0, dp(6)]
 
             MDRaisedButton:
+                id: clear_all_btn
                 text: "Clear All"
-                md_bg_color: (1, 0, 0, 1)
+                md_bg_color: [1, 0.2, 0.2, 1]
                 on_release: root.clear_all()
+                size_hint_x: 0.45
 
             MDRaisedButton:
+                id: back_btn
                 text: "Back to Home"
+                md_bg_color: [0.2, 0.5, 1, 1]
                 on_release:
                     root.manager.transition.direction = 'right'
                     root.manager.current = 'home'
+                size_hint_x: 0.55

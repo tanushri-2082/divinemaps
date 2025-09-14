@@ -1,3 +1,8 @@
+#:import dp kivy.metrics.dp
+#:import MDTopAppBar kivymd.uix.toolbar.MDTopAppBar
+#:import MDLabel kivymd.uix.label.MDLabel
+#:import MDRaisedButton kivymd.uix.button.MDRaisedButton
+
 <HelpScreen>:
     name: 'help'
 
@@ -12,26 +17,56 @@
             left_action_items: [["arrow-left", lambda x: root.go_back()]]
 
         ScrollView:
-            MDLabel:
-                id: help_label
-                text: ""                     # leave empty — we'll fill it in Python
-                markup: True
+            do_scroll_x: False
+            do_scroll_y: True
+
+            BoxLayout:
+                orientation: 'vertical'
                 size_hint_y: None
-                height: self.texture_size[1]
-                text_size: self.width, None
-                halign: 'left'
-                valign: 'top'
-                theme_text_color: "Primary"
-                padding: dp(10), dp(10)
+                height: self.minimum_height
+                padding: dp(8)
+                spacing: dp(12)
+
+                MDLabel:
+                    id: help_label
+                    text: ""                     # leave empty — we'll fill it in Python
+                    markup: True
+                    size_hint_y: None
+                    height: self.texture_size[1]
+                    text_size: self.width, None
+                    halign: 'left'
+                    valign: 'top'
+                    theme_text_color: "Primary"
+                    padding: dp(10), dp(10)
+
+                MDLabel:
+                    text: "[b]Quick Links[/b]\n• FAQ\n• Troubleshooting\n• Privacy & Terms"
+                    markup: True
+                    size_hint_y: None
+                    height: self.texture_size[1]
+                    text_size: self.width, None
+                    halign: 'left'
+
+                MDLabel:
+                    text: "[b]Contact Us[/b]\nEmail: support@example.com\nPhone: +91-XXXXXXXXXX"
+                    markup: True
+                    size_hint_y: None
+                    height: self.texture_size[1]
+                    text_size: self.width, None
+                    halign: 'left'
 
         BoxLayout:
             size_hint_y: None
             height: dp(60)
+            padding: dp(8)
+            spacing: dp(8)
+            adaptive_size: True
+
+            Widget:    # spacer
             MDRaisedButton:
                 text: "Back"
                 size_hint: (0.4, None)
                 height: dp(50)
                 pos_hint: {"center_x": 0.5}
                 on_release: root.go_back()
-
-
+            Widget:    # spacer

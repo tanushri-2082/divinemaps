@@ -1,8 +1,7 @@
-# ui/home.kv
-
 #:import MDRaisedButton kivymd.uix.button.MDRaisedButton
 #:import MDIcon kivymd.uix.label.MDIcon
 #:import MDBoxLayout kivymd.uix.boxlayout.MDBoxLayout
+#:import MDGridLayout kivymd.uix.gridlayout.MDGridLayout
 #:import dp kivy.metrics.dp
 #:import MDTopAppBar kivymd.uix.toolbar.MDTopAppBar
 
@@ -12,7 +11,8 @@
     FloatLayout:
         Image:
             source: 'data/bg.jpg'
-            fit_mode: 'cover'
+            allow_stretch: True
+            keep_ratio: False
             opacity: .3
             size: root.size
             pos: root.pos
@@ -26,11 +26,14 @@
 
         Image:
             source: 'data/logo.jpg'
-            fit_mode: 'contain'
+            allow_stretch: True
+            keep_ratio: True
             size_hint: 1, 1
 
     MDBoxLayout:
         orientation: 'vertical'
+        spacing: dp(8)
+        padding: dp(8), dp(4)
 
         MDLabel:
             id: welcome_label
@@ -42,6 +45,7 @@
             padding: [0, dp(10)]
 
         MDTopAppBar:
+            id: top_appbar
             title: "Divine Maps"
             left_action_items: [['menu', lambda x: root.show_user_profile()]]
             right_action_items: [['cog', lambda x: root.go_to_settings()]]
@@ -61,83 +65,123 @@
                 pos_hint: {"center_x": .5}
 
                 MDRaisedButton:
-                    on_press: root.manager.current = 'site_list'
                     size_hint: None, None
                     size: dp(250), dp(80)
-                    md_bg_color: self.theme_cls.primary_color
+                    md_bg_color: app.theme_cls.primary_color
+                    on_release: root.manager.current = 'site_list'
                     MDBoxLayout:
                         orientation: 'horizontal'
                         spacing: dp(10)
                         padding: dp(10)
                         MDIcon:
                             icon: "map-marker"
+                            size_hint_x: None
+                            width: dp(36)
+                            halign: "center"
                         MDLabel:
                             text: "Explore Sacred Sites"
                             font_size: '18sp'
                             halign: "center"
+                            valign: "middle"
 
                 MDRaisedButton:
-                    on_press: root.go_to_favorites()
                     size_hint: None, None
                     size: dp(250), dp(80)
-                    md_bg_color: self.theme_cls.primary_color
+                    md_bg_color: app.theme_cls.primary_color
+                    on_release: root.go_to_favorites()
                     MDBoxLayout:
                         orientation: 'horizontal'
                         spacing: dp(10)
                         padding: dp(10)
                         MDIcon:
                             icon: "heart"
+                            size_hint_x: None
+                            width: dp(36)
+                            halign: "center"
                         MDLabel:
                             text: "My Favorites"
                             font_size: '18sp'
                             halign: "center"
+                            valign: "middle"
 
                 MDRaisedButton:
-                    on_press: root.go_to_planner()
                     size_hint: None, None
                     size: dp(250), dp(80)
-                    md_bg_color: self.theme_cls.primary_color
+                    md_bg_color: app.theme_cls.primary_color
+                    on_release: root.go_to_planner()
                     MDBoxLayout:
                         orientation: 'horizontal'
                         spacing: dp(10)
                         padding: dp(10)
                         MDIcon:
                             icon: "calendar"
+                            size_hint_x: None
+                            width: dp(36)
+                            halign: "center"
                         MDLabel:
                             text: "Pilgrimage Planner"
                             font_size: '18sp'
                             halign: "center"
+                            valign: "middle"
 
                 MDRaisedButton:
-                    on_press: root.go_to_log()
                     size_hint: None, None
                     size: dp(250), dp(80)
-                    md_bg_color: self.theme_cls.primary_color
+                    md_bg_color: app.theme_cls.primary_color
+                    on_release: root.go_to_log()
                     MDBoxLayout:
                         orientation: 'horizontal'
                         spacing: dp(10)
                         padding: dp(10)
                         MDIcon:
                             icon: "file-document-outline"
+                            size_hint_x: None
+                            width: dp(36)
+                            halign: "center"
                         MDLabel:
                             text: "Activity Log"
                             font_size: '18sp'
                             halign: "center"
+                            valign: "middle"
 
-            MDRaisedButton:
-                text: "Settings"
-                icon: "cog"
-                size_hint: None, None
-                size: dp(200), dp(50)
+            BoxLayout:
+                size_hint_y: None
+                height: dp(70)
+                spacing: dp(12)
                 pos_hint: {'center_x': .5}
-                on_press: root.go_to_settings()
 
-            MDRaisedButton:
-                text: "Logout"
-                icon: "logout"
-                size_hint: None, None
-                size: dp(200), dp(50)
-                pos_hint: {'center_x': .5}
-                on_press:
-                    app.current_user_id = None
-                    root.manager.current = 'login'
+                MDRaisedButton:
+                    size_hint: None, None
+                    size: dp(200), dp(50)
+                    md_bg_color: app.theme_cls.primary_color
+                    on_release: root.go_to_settings()
+                    MDBoxLayout:
+                        orientation: 'horizontal'
+                        spacing: dp(8)
+                        padding: dp(8)
+                        MDIcon:
+                            icon: "cog"
+                            size_hint_x: None
+                            width: dp(28)
+                        MDLabel:
+                            text: "Settings"
+                            halign: "center"
+
+                MDRaisedButton:
+                    size_hint: None, None
+                    size: dp(200), dp(50)
+                    md_bg_color: app.theme_cls.primary_color
+                    on_release:
+                        app.current_user_id = None
+                        root.manager.current = 'login'
+                    MDBoxLayout:
+                        orientation: 'horizontal'
+                        spacing: dp(8)
+                        padding: dp(8)
+                        MDIcon:
+                            icon: "logout"
+                            size_hint_x: None
+                            width: dp(28)
+                        MDLabel:
+                            text: "Logout"
+                            halign: "center"

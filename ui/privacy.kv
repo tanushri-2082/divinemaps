@@ -1,5 +1,3 @@
-# ui/privacy.kv
-
 #:import MDRaisedButton kivymd.uix.button.MDRaisedButton
 #:import dp kivy.metrics.dp
 #:import MDLabel kivymd.uix.label.MDLabel
@@ -48,7 +46,7 @@
                 MDLabel:
                     id: privacy_content_label
                     text: app.get_translation('privacy_content')
-                    font_size: '20sp'
+                    font_size: '18sp'
                     size_hint_y: None
                     height: self.texture_size[1]
                     text_size: self.width, None
@@ -64,4 +62,5 @@
             md_bg_color: [0.9, 0.5, 0.2, 1]
             text_color: [1, 1, 1, 1]
             font_size: '14sp'
+            elevation: 4
             on_release: root.go_back()

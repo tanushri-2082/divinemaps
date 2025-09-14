@@ -22,147 +22,231 @@
 
             ScrollView:
                 do_scroll_x: False
+
                 GridLayout:
                     cols: 1
                     size_hint_y: None
                     height: self.minimum_height
-                    spacing: dp(20)
+                    spacing: dp(1)
                     padding: dp(10)
 
-                    MDRaisedButton:
-                        text: app.get_translation('Change Username')
-                        md_bg_color: 0.9, 0.5, 0.2, 1  # Orange
+                    # Centered change username
+                    AnchorLayout:
+                        anchor_x: 'center'
+                        anchor_y: 'center'
                         size_hint_y: None
-                        height: dp(50)
-                        on_release: root.show_username_dialog()
+                        height: dp(60)
+                        MDRaisedButton:
+                            text: app.get_translation('Change Username')
+                            md_bg_color: 0.9, 0.5, 0.2, 1
+                            size_hint_x: None
+                            width: dp(360)
+                            height: dp(48)
+                            on_release: root.show_username_dialog()
 
-                    MDRaisedButton:
-                        text: app.get_translation('Change Password')
-                        md_bg_color: 0.9, 0.5, 0.2, 1  # Orange
+                    # Centered change password
+                    AnchorLayout:
+                        anchor_x: 'center'
+                        anchor_y: 'center'
                         size_hint_y: None
-                        height: dp(50)
-                        on_release: root.show_password_dialog()
+                        height: dp(60)
+                        MDRaisedButton:
+                            text: app.get_translation('Change Password')
+                            md_bg_color: 0.9, 0.5, 0.2, 1
+                            size_hint_x: None
+                            width: dp(360)
+                            height: dp(48)
+                            on_release: root.show_password_dialog()
 
-                    MDRaisedButton:
-                        text: app.get_translation('Change Address')
-                        md_bg_color: 0.9, 0.5, 0.2, 1  # Orange
+                    # Centered change address
+                    AnchorLayout:
+                        anchor_x: 'center'
+                        anchor_y: 'center'
                         size_hint_y: None
-                        height: dp(50)
-                        on_release: root.show_address_dialog()
+                        height: dp(60)
+                        MDRaisedButton:
+                            text: app.get_translation('Change Address')
+                            md_bg_color: 0.9, 0.5, 0.2, 1
+                            size_hint_x: None
+                            width: dp(360)
+                            height: dp(48)
+                            on_release: root.show_address_dialog()
 
-                    MDRaisedButton:
-                        text: app.get_translation('Change Religion')
-                        md_bg_color: 0.9, 0.5, 0.2, 1  # Orange
+                    # Centered change religion
+                    AnchorLayout:
+                        anchor_x: 'center'
+                        anchor_y: 'center'
                         size_hint_y: None
-                        height: dp(50)
-                        on_release:
-                            root.manager.transition.direction = 'left'
-                            root.manager.current = 'religion'
+                        height: dp(60)
+                        MDRaisedButton:
+                            text: app.get_translation('Change Religion')
+                            md_bg_color: 0.9, 0.5, 0.2, 1
+                            size_hint_x: None
+                            width: dp(360)
+                            height: dp(48)
+                            on_release:
+                                root.manager.transition.direction = 'left'
+                                root.manager.current = 'religion'
 
-                    MDRaisedButton:
-                        id: explore_mode_toggle
-                        text: app.get_translation('Explore Mode: ') + ('ON' if root.explore_mode else 'OFF')
-                        md_bg_color: (0, 0.8, 0, 1) if root.explore_mode else (0.9, 0.1, 0.1, 1)  # Light green when ON, Light red when OFF
+                    # Explore Mode toggle (centered)
+                    AnchorLayout:
+                        anchor_x: 'center'
+                        anchor_y: 'center'
                         size_hint_y: None
-                        height: dp(50)
-                        on_release: root.toggle_explore_mode()
+                        height: dp(60)
+                        MDRaisedButton:
+                            id: explore_mode_toggle
+                            text: app.get_translation('Explore Mode') + ': ' + ('ON' if root.explore_mode else 'OFF')
+                            md_bg_color: (0, 0.8, 0, 1) if root.explore_mode else (0.9, 0.1, 0.1, 1)
+                            size_hint_x: None
+                            width: dp(360)
+                            height: dp(48)
+                            on_release:
+                                # flip state and call handler with the expected state string
+                                root.toggle_explore_mode('down' if not root.explore_mode else 'normal')
 
-                    MDRaisedButton:
-                        text: app.get_translation('View Terms of Service')
-                        md_bg_color: 0.9, 0.5, 0.2, 1  # Orange
+                    # Terms and Privacy (centered)
+                    AnchorLayout:
+                        anchor_x: 'center'
+                        anchor_y: 'center'
                         size_hint_y: None
-                        height: dp(50)
-                        on_release:
-                            root.manager.transition.direction = 'left'
-                            root.manager.current = 'terms'
+                        height: dp(60)
+                        MDRaisedButton:
+                            text: app.get_translation('View Terms of Service')
+                            md_bg_color: 0.9, 0.5, 0.2, 1
+                            size_hint_x: None
+                            width: dp(360)
+                            height: dp(48)
+                            on_release:
+                                root.manager.transition.direction = 'left'
+                                root.manager.current = 'terms'
 
-                    MDRaisedButton:
-                        text: app.get_translation('View Privacy Policy')
-                        md_bg_color: 0.9, 0.5, 0.2, 1  # Orange
+                    AnchorLayout:
+                        anchor_x: 'center'
+                        anchor_y: 'center'
                         size_hint_y: None
-                        height: dp(50)
-                        on_release:
-                            root.manager.transition.direction = 'left'
-                            root.manager.current = 'privacy'
+                        height: dp(60)
+                        MDRaisedButton:
+                            text: app.get_translation('View Privacy Policy')
+                            md_bg_color: 0.9, 0.5, 0.2, 1
+                            size_hint_x: None
+                            width: dp(360)
+                            height: dp(48)
+                            on_release:
+                                root.manager.transition.direction = 'left'
+                                root.manager.current = 'privacy'
 
-                    # Rate Our App Section
-                    MDLabel:
-                        text: app.get_translation('Rate Our App')
-                        font_size: '24sp'
-                        bold: True
+                    # Rate Our App heading (left aligned within centered area)
+                    AnchorLayout:
+                        anchor_x: 'center'
+                        anchor_y: 'center'
                         size_hint_y: None
                         height: dp(40)
-                        halign: 'left'
-                        padding: [dp(10), 0, 0, 0]
+                        MDLabel:
+                            text: app.get_translation('Rate Our App')
+                            font_size: '24sp'
+                            bold: True
+                            halign: 'left'
+                            size_hint_x: None
+                            width: dp(360)
 
-                    # Vertical rating buttons
-                    GridLayout:
-                        cols: 1
+                    # Horizontal centered rating buttons
+                    AnchorLayout:
+                        anchor_x: 'center'
+                        anchor_y: 'center'
                         size_hint_y: None
-                        height: self.minimum_height
-                        spacing: dp(10)
-                        MDRaisedButton:
-                            text: '1'
-                            md_bg_color: 0.1, 0.2, 0.4, 1  # Dark blue
-                            size_hint_y: None
-                            height: dp(50)
-                            on_release: root.rate_app(1)
-                        MDRaisedButton:
-                            text: '2'
-                            md_bg_color: 0.1, 0.2, 0.4, 1  # Dark blue
-                            size_hint_y: None
-                            height: dp(50)
-                            on_release: root.rate_app(2)
-                        MDRaisedButton:
-                            text: '3'
-                            md_bg_color: 0.1, 0.2, 0.4, 1  # Dark blue
-                            size_hint_y: None
-                            height: dp(50)
-                            on_release: root.rate_app(3)
-                        MDRaisedButton:
-                            text: '4'
-                            md_bg_color: 0.1, 0.2, 0.4, 1  # Dark blue
-                            size_hint_y: None
-                            height: dp(50)
-                            on_release: root.rate_app(4)
-                        MDRaisedButton:
-                            text: '5'
-                            md_bg_color: 0.1, 0.2, 0.4, 1  # Dark blue
-                            size_hint_y: None
-                            height: dp(50)
-                            on_release: root.rate_app(5)
+                        height: dp(72)
 
-                    # Feedback Section
-                    MDLabel:
-                        text: app.get_translation('Feedback')
-                        font_size: '24sp'
-                        bold: True
+                        BoxLayout:
+                            orientation: 'horizontal'
+                            size_hint_x: None
+                            width: dp(380)
+                            height: dp(56)
+                            spacing: dp(10)
+
+                            MDRaisedButton:
+                                text: '1'
+                                md_bg_color: 0.1, 0.2, 0.4, 1
+                                size_hint_x: None
+                                width: dp(56)
+                                on_release: root.rate_app(1)
+                            MDRaisedButton:
+                                text: '2'
+                                md_bg_color: 0.1, 0.2, 0.4, 1
+                                size_hint_x: None
+                                width: dp(56)
+                                on_release: root.rate_app(2)
+                            MDRaisedButton:
+                                text: '3'
+                                md_bg_color: 0.1, 0.2, 0.4, 1
+                                size_hint_x: None
+                                width: dp(56)
+                                on_release: root.rate_app(3)
+                            MDRaisedButton:
+                                text: '4'
+                                md_bg_color: 0.1, 0.2, 0.4, 1
+                                size_hint_x: None
+                                width: dp(56)
+                                on_release: root.rate_app(4)
+                            MDRaisedButton:
+                                text: '5'
+                                md_bg_color: 0.1, 0.2, 0.4, 1
+                                size_hint_x: None
+                                width: dp(56)
+                                on_release: root.rate_app(5)
+
+                    # Feedback heading (centered)
+                    AnchorLayout:
+                        anchor_x: 'center'
+                        anchor_y: 'center'
                         size_hint_y: None
                         height: dp(40)
-                        halign: 'left'
-                        padding: [dp(10), 0, 0, 0]
+                        MDLabel:
+                            text: app.get_translation('Feedback')
+                            font_size: '24sp'
+                            bold: True
+                            halign: 'left'
+                            size_hint_x: None
+                            width: dp(360)
 
-                    TextInput:
-                        id: feedback_input
-                        hint_text: app.get_translation('Describe any issues or suggestions...')
+                    # Feedback input centered and reasonably wide
+                    AnchorLayout:
+                        anchor_x: 'center'
+                        anchor_y: 'center'
                         size_hint_y: None
-                        height: dp(100)
-                        multiline: True
+                        height: dp(120)
+                        BoxLayout:
+                            orientation: 'vertical'
+                            size_hint_x: None
+                            width: dp(720) if root.width > dp(760) else root.width * 0.9
+                            TextInput:
+                                id: feedback_input
+                                hint_text: app.get_translation('Describe any issues or suggestions...')
+                                size_hint_y: None
+                                height: dp(100)
+                                multiline: True
 
-                    MDRaisedButton:
-                        text: app.get_translation('Submit Feedback')
-                        md_bg_color: 0.1, 0.2, 0.4, 1  # Dark blue
+                    # Submit feedback centered
+                    AnchorLayout:
+                        anchor_x: 'center'
+                        anchor_y: 'center'
                         size_hint_y: None
-                        height: dp(50)
-                        on_release: root.submit_feedback()
+                        height: dp(60)
+                        MDRaisedButton:
+                            text: app.get_translation('Submit Feedback')
+                            md_bg_color: 0.1, 0.2, 0.4, 1
+                            size_hint_x: None
+                            width: dp(360)
+                            height: dp(48)
+                            on_release: root.submit_feedback()
 
-        # Floating Back Button
+        # Floating Back Button (fixed)
         MDRaisedButton:
             text: app.get_translation('Back')
-            md_bg_color: 0.9, 0.5, 0.2, 1  # Orange
+            md_bg_color: 0.9, 0.5, 0.2, 1
             size_hint: None, None
             size: dp(80), dp(30)
             pos_hint: {'x': .02, 'top': .98}
             on_release:
                 root.manager.transition.direction = 'right'
-                root.manager.current: 'home'
+                root.manager.current = 'home'

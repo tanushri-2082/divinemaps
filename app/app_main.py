@@ -22,6 +22,7 @@ from app.screens import (
     SiteDetailScreen,
     SiteListScreen,
     TempleSelectionScreen,
+    ActivityLogScreen,
     FavoritesScreen
 )
 
@@ -60,7 +61,7 @@ class DivineMapsApp(MDApp):
     def get_translation(self, key: str) -> str:
         # Fetch text for current locale, fallback to English
         texts = self.translations.get(self.locale, {})
-        return texts.get(key, self.translations['en'].get(key, key))
+        return texts.get(key, self.translations.get('en', {}).get(key, key))
 
     def set_locale(self, locale_code: str):
         if locale_code in self.translations:
@@ -86,10 +87,13 @@ class DivineMapsApp(MDApp):
             'login', 'signup', 'details', 'terms', 'privacy',
             'forgot', 'home', 'guest', 'settings', 'religion',
             'help', 'maps', 'site_detail', 'site_list',
-            'temple_selection','favorites'
+            'temple_selection', 'activity_log', 'favorites'
         ]
         for name in kv_files:
-            Builder.load_file(os.path.join(kv_dir, f"{name}.kv"))
+            try:
+                Builder.load_file(os.path.join(kv_dir, f"{name}.kv"))
+            except Exception as e:
+                print(f"Warning: failed to load KV {name}.kv: {e}")
 
         # Create screen manager and add screens
         sm = ScreenManager()
@@ -108,6 +112,7 @@ class DivineMapsApp(MDApp):
         sm.add_widget(SiteDetailScreen(name='site_detail'))
         sm.add_widget(SiteListScreen(name='site_list'))
         sm.add_widget(TempleSelectionScreen(name='temple_selection'))
+        sm.add_widget(ActivityLogScreen(name='activity_log'))
         sm.add_widget(FavoritesScreen(name='favorites'))
 
         return sm

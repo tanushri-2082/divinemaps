@@ -1,4 +1,5 @@
 # app/religion_data.py
+
 RELIGION_CONTENT = {
     'Hinduism': """
 - Hinduism is one of the world's oldest living religions, originating over 4000 years ago in the Indian subcontinent.

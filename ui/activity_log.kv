@@ -1,0 +1,37 @@
+#:import dp kivy.metrics.dp
+#:import MDTopAppBar kivymd.uix.toolbar.MDTopAppBar
+#:import MDRaisedButton kivymd.uix.button.MDRaisedButton
+
+<ActivityLogScreen>:
+    name: 'activity_log'
+    BoxLayout:
+        orientation: 'vertical'
+
+        MDTopAppBar:
+            title: "Activity Log"
+            left_action_items: [["arrow-left", lambda x: root.go_back()]]
+
+        ScrollView:
+            do_scroll_x: False
+
+            BoxLayout:
+                id: log_container
+                orientation: 'vertical'
+                size_hint_y: None
+                height: self.minimum_height
+                padding: dp(10)
+                spacing: dp(8)
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(60)
+            padding: dp(10)
+            spacing: dp(10)
+
+            MDRaisedButton:
+                text: "Refresh"
+                on_release: root.refresh()
+
+            MDRaisedButton:
+                text: "Clear Logs"
+                on_release: root.clear_logs()

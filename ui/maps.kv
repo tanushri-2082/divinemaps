@@ -1,18 +1,31 @@
+#:import dp kivy.metrics.dp
+#:import MapView kivy_garden.mapview.MapView
+
 <MapsScreen>:
     name: 'maps'
     BoxLayout:
         orientation: 'vertical'
 
         MDTopAppBar:
-            title: "Location"
-            left_action_items: [["arrow-left", root.go_back]]
+            title: app.get_translation('Location')
+            left_action_items: [["arrow-left", lambda x: root.go_back()]]
 
         MapView:
             id: map_view
+            lat: 15.3173
+            lon: 75.7139
+            zoom: 7
 
-        MDRaisedButton:
-            text: "Back"
-            size_hint: None, None
-            size: dp(100), dp(40)
-            pos_hint: {'center_x': 0.5}
-            on_release: root.go_back()
+        BoxLayout:
+            size_hint_y: None
+            height: dp(64)
+            padding: dp(8)
+            spacing: dp(8)
+
+            Widget:  # spacer to center the button
+            MDRaisedButton:
+                text: app.get_translation('Back')
+                size_hint: None, None
+                size: dp(100), dp(40)
+                on_release: root.go_back()
+            Widget:  # spacer
