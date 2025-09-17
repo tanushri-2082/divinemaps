@@ -6,10 +6,21 @@
 <HelpScreen>:
     name: 'help'
 
+    FloatLayout:
+        # 1) Background Image (faded temple silhouette)
+        Image:
+            source: 'data/bg.jpg'
+            allow_stretch: True
+            keep_ratio: False
+            opacity: 0.3
+            size: root.size
+            pos: root.pos
+
     BoxLayout:
         orientation: 'vertical'
         spacing: dp(10)
         padding: dp(20)
+
 
         MDTopAppBar:
             title: "Help & Support"

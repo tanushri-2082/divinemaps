@@ -5,6 +5,16 @@
 <DetailsScreen>:
     name: 'details'
 
+    FloatLayout:
+    # 1) Background Image (faded temple silhouette)
+    Image:
+        source: 'data/bg.jpg'
+        allow_stretch: True
+        keep_ratio: False
+        opacity: 0.3
+        size: root.size
+        pos: root.pos
+
     AnchorLayout:
         anchor_x: 'center'
         anchor_y: 'center'

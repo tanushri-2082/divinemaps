@@ -6,6 +6,15 @@
 
 <FavoritesScreen>:
     name: 'favorites'
+    FloatLayout:
+    # 1) Background Image (faded temple silhouette)
+    Image:
+        source: 'data/bg.jpg'
+        allow_stretch: True
+        keep_ratio: False
+        opacity: 0.3
+        size: root.size
+        pos: root.pos
 
     BoxLayout:
         orientation: 'vertical'
@@ -63,11 +72,4 @@
                 on_release: root.clear_all()
                 size_hint_x: 0.45
 
-            MDRaisedButton:
-                id: back_btn
-                text: "Back to Home"
-                md_bg_color: [0.2, 0.5, 1, 1]
-                on_release:
-                    root.manager.transition.direction = 'right'
-                    root.manager.current = 'home'
-                size_hint_x: 0.55
+
